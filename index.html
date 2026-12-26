@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moss</title>
+<meta name="claude:search" content="Landing page for Moss, a portable floor seat you carry like a backpack, made by two friends from Bezalel for people who want to relax in city parks like Gazelle Valley in Jerusalem. Visitors scroll through a line drawing that opens from backpack to chair to bed, read the story and the brand, then build their own Moss by picking a product, a color for each half and the straps, their name and favorite spot. Light gray grid sections alternate with white ones, set in Ratzif and The Basics with a green, chartreuse and blue palette.">
+<style>@font-face{font-family:'Moss Tag';src:url(fonts/mosstag.woff2) format('woff2');font-display:block}@font-face{font-family:Ratzif;src:url(fonts/ratzif-bold.woff2) format('woff2');font-weight:700;font-display:swap}.tagwrap{display:flex;flex-direction:column;gap:16px}#tag{width:100%;max-width:480px;height:auto;display:block;overflow:visible}#tag text{fill:#010101}#tag .sl{font:500 46px 'The Basics',Ratzif,sans-serif}#tag .dt{font:500 36px Ratzif,sans-serif}#tag .nb{font:700 36px Ratzif,sans-serif}#tag .nm{font:200px 'Moss Tag',sans-serif;font-feature-settings:'calt' 1}
+html{background:#F3F3F3}@font-face{font-family:'The Basics';src:url(fonts/thebasics-medium.woff2) format('woff2');font-weight:500;font-display:swap}h1,h2,h3,legend,.q,#outside b,#vibe b,.tagwrap>p b{font-family:'The Basics',Ratzif,Arial,sans-serif!important;font-weight:500}.tagwrap>p b{font-size:20px}
+@font-face{font-family:Ratzif;src:url(fonts/ratzif-regular.woff2) format('woff2');font-weight:400;font-display:swap}@font-face{font-family:Ratzif;src:url(fonts/ratzif-medium.woff2) format('woff2');font-weight:500;font-display:swap}b,strong,h1,h2,h3,legend{font-weight:500}
+
+:root,:root[data-theme]{color-scheme:light;--gray:#F3F3F3;--grid:#E3E3E3;--white:#FFFFFF;--ink:#161616;--muted:#555555;--soft:#B5B5B5;--err:#B3261E;--chart:#CAC444;--verdant:#134F47;--blue:#4D53AE}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--gray);color:var(--ink);font:16px/1.2 Ratzif,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0;font-weight:inherit}h1{font:500 64px/1.2 Ratzif,Arial,sans-serif}h2{font:500 32px/1.2 Ratzif,Arial,sans-serif}.l{font-size:20px;line-height:1.2}.s{font-size:12px;line-height:1.2;color:var(--muted)}b{font-weight:500}
+.grid{background-color:var(--gray);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px;background-attachment:fixed}.white,.grid{background:none}body{background-color:var(--gray);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px}
+.g{max-width:1440px;margin:0 auto;padding:0 80px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+section{padding:96px 0}a{color:inherit}:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.btn{display:inline-block;background:var(--ink);color:var(--gray);border:0;padding:16px 32px;font:500 16px/1.2 Ratzif,Arial,sans-serif;text-decoration:none;cursor:pointer}.btn:hover{background:var(--verdant);color:#F3F3F3}
+@media(max-width:800px){.prev{position:static!important}.g{padding:0 16px;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:16px}.g>*{grid-column:1/-1!important}h1{font-size:40px}h2{font-size:28px}section{padding:64px 0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>html{background:#F3F3F3}#sv-load line[stroke="var(--soft)"]{display:none}#loader{position:fixed;inset:0;z-index:50;background:var(--gray);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .4s}#loader.gone{opacity:0;pointer-events:none}#loader svg{width:min(560px,88vw)}</style>
+<div id="loader" class="grid" aria-hidden="true"><svg id="sv-load" viewBox="0 0 680 300"></svg><p><b>Unfolding your seat</b></p></div>
+
+<style>html{background:#F3F3F3}#sv-load line[stroke="var(--soft)"]{display:none}
+nav,nav.grid,nav.white{position:sticky;top:0;z-index:20;background-color:var(--gray);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px;background-attachment:fixed}nav .g{align-items:center;min-height:72px}
+.logo{grid-column:1/4;display:flex;align-items:center;text-decoration:none;color:var(--ink)}.logo svg{display:block;height:40px;width:auto;overflow:visible}.logo .lf{fill:currentColor}.logo .ll{fill:none;stroke:currentColor;stroke-width:1.3px;vector-effect:non-scaling-stroke;opacity:0}.logo:hover .lf,.logo:focus-visible .lf{opacity:0}.logo:hover .ll,.logo:focus-visible .ll{opacity:1}
+.links{grid-column:4/13;display:flex;justify-content:flex-end;align-items:center;gap:32px;font-weight:500}.links a{text-decoration:none}.links a:not(.btn):hover{color:var(--verdant)}.links .btn{padding:12px 24px}
+#menu{display:none;justify-self:end;background:none;border:0;color:var(--ink);font:500 16px/1.2 Ratzif,Arial,sans-serif;padding:12px 0;cursor:pointer}
+@media(max-width:900px){nav .g{grid-template-columns:1fr auto}.logo{grid-column:1!important}#menu{display:block;grid-column:2!important}.links{display:none;grid-column:1/-1!important;flex-direction:column;align-items:flex-start;gap:0;padding:8px 0 24px}.links.open{display:flex}.links a{padding:12px 0}.links .btn{margin-top:8px;padding:12px 24px}}
+</style>
+<nav class="grid" aria-label="Main"><div class="g">
+<a href="#top" class="logo" aria-label="Moss, back to top"><svg viewBox="784.55 582.27 638.05 218.52" aria-hidden="true"><path class="lf" d="M1185.46,584.28c4.24.87,8.53,1.24,12.67,2.57,10.86,3.51,19.66,11.02,22.91,22.21,1.01,3.47,1.56,9.87,4.16,12.4,3.22,3.13,5.32-1.54,6.45-4.06,1.6-3.56,2.5-7.42,4.16-10.95,5.07-10.78,15.03-19.02,26.87-21.13l8.45-1.03h6.72l6.29,1.03c10.3,2.87,17.05,11.62,25.88,17.07,13.44,8.3,27.89,10.07,34.12,26.83,8.14,21.9-6.44,36.92-27.91,25.75-6.87-3.57-16.55-12.09-24.7-9.36-5.4,1.81-4.21,7.35-.08,9.91,5.64,3.49,22.01,3.71,29.4,5.15,10.61,2.07,18.09,6.66,27.79,10.37,15.27,5.83,31.33,3.35,45.42,13.13,26.84,18.62,37.56,62.53,11.93,86.72-27.52,25.96-79,23.69-104.75-3.72-12.2-12.99-20.95-41.95,4.59-45.09,7.02-.87,23.66.28,24.54-9.78,1.01-11.59-13.96-8.67-20.96-8.48-17.37.48-35.01.55-51.61-5.29-15.73-5.53-40.93-22.84-39.23-41.88.14-1.59,2.24-7.75.72-8.65-1.77-1.04-5.87,2.95-7.52,3.76-5.05,2.5-9.12.42-14.2.92-6.44.64-12.05,8.91-9.29,15.04,2.54,5.62,12.01,6.9,17.27,8.65,31.06,10.33,51.1,36.41,49.5,69.8-.74,15.34-9.13,46.39-25.68,51.59-21.49,6.75-24.86-21.32-32.12-34.36-5.64-10.13-15.41-15.81-14.44-29,.66-8.94,10.06-18.71,6.76-27.41-3.61-9.54-21.67-11.41-30.22-14.17-2.34-.76-4.39-1.91-6.65-2.71-1.22-.43-5.47-2.1-4.62.41,9.46,6.24,20.24,13.1,24.35,24.25,5.52,14.99-.1,34.76-12.54,44.69-6.18,4.94-14.03,7.1-20.48,11.67-9.72,6.89-16.27,18.11-27.46,22.94-8.08,3.49-19.74,4.46-27.92.96-11.29-4.83-17.03-17.82-28.4-22.48-13.87-5.69-17.74,4.82-27.04,11.59-24.16,17.6-47.27,1.72-66.07-14.71-8.05-7.04-15.58-14.68-22.7-22.65-6.05-2.99-4.63,6.86-8.9,7.59-5.33.91-9.18-6.32-12.67-9.3-1.58-1.35-8.2-6.22-8.27-1.57-.04,2.6,1.92,6.41,2.16,9.37.76,9.3-2.96,21.51-9.12,28.55-8.99,10.27-27.05,12.62-39.95,14.04-25.54,2.82-63.68,4.83-74.33-24.77-.82-2.27-1.34-4.62-2.09-6.91.24-2.73-.32-5.98,0-8.64,1.09-9.08,11.4-17.98,17.16-24.48,11.22-12.65,16.72-29.38,30.9-39.42,16.68-11.8,44.3-15.59,62.57-5.59,10.25,5.61,16.47,13.84,24.35,21.97,4.85,5.01,9.88,11.21,16.32,4.32,9.34-9.98,17.1-19.37,32.69-14.71,10.79,3.22,14.82,10.87,23.35,16.24,8.1,5.1,17.61,4.29,25.73,9.07,2.64,1.56,5.63,4.1,8.4,5.28.69.29,1.31.52,2.08.44.78-.8-2.16-4.13-2.76-4.8-6.11-6.9-13.67-10.61-17.68-19.51-8.57-19-7.39-54.38,11-67.56,17.82-12.76,26.5,4.76,42.31,8.48,9.26,2.18,19.93.48,28.65,4.71,3.43,1.66,6.1,5.1,10.09,5.69,2.27-2.67.32-6.65.13-9.91-.62-10.51,3.2-18.56,11.55-24.7,3.79-2.78,8.21-4.8,11.74-7.94,4.62-4.13,7.57-10.05,12.36-14.28,8.38-7.38,24.05-13.31,35.15-14.17h12.72ZM1071.8,694.05c-2.66,2.56.98,6.17,2.8,7.96,4.12,4.06,9.8,8.71,15.04,11.12,7.1,3.27,15.36,4.68,19.56,12.11,1.4,2.47,2.03,5.42,3.35,7.93,2.3,4.38,3.46,3.27,3.81-1.17.99-12.7-7.64-14.85-16.35-20.61-3.44-2.27-7.49-5.19-10.53-7.95-4.27-3.86-8.73-11.42-15.37-10.34-.67.11-1.82.46-2.31.93Z"/><path class="ll" transform="translate(-7.210 -316.350)" d="M1192.67,900.63c4.24.87,8.53,1.24,12.67,2.57,10.86,3.51,19.66,11.02,22.91,22.21,1.01,3.47,1.56,9.87,4.16,12.4,3.22,3.13,5.32-1.54,6.45-4.06,1.6-3.56,2.5-7.42,4.16-10.95,5.07-10.78,15.03-19.02,26.87-21.13l8.45-1.03h6.72l6.29,1.03c10.3,2.87,17.05,11.62,25.88,17.07,13.44,8.3,27.89,10.07,34.12,26.83,8.14,21.9-6.44,36.92-27.91,25.75-6.87-3.57-16.55-12.09-24.7-9.36-5.4,1.81-4.21,7.35-.08,9.91,5.64,3.49,22.01,3.71,29.4,5.15,10.61,2.07,18.09,6.66,27.79,10.37,15.27,5.83,31.33,3.35,45.42,13.13,26.84,18.62,37.56,62.53,11.93,86.72-27.52,25.96-79,23.69-104.75-3.72-12.2-12.99-20.95-41.95,4.59-45.09,7.02-.87,23.66.28,24.54-9.78,1.01-11.59-13.96-8.67-20.96-8.48-17.37.48-35.01.55-51.61-5.29-15.73-5.53-40.93-22.84-39.23-41.88.14-1.59,2.24-7.75.72-8.65-1.77-1.04-5.87,2.95-7.52,3.76-5.05,2.5-9.12.42-14.2.92-6.44.64-12.05,8.91-9.29,15.04,2.54,5.62,12.01,6.9,17.27,8.65,31.06,10.33,51.1,36.41,49.5,69.8-.74,15.34-9.13,46.39-25.68,51.59-21.49,6.75-24.86-21.32-32.12-34.36-5.64-10.13-15.41-15.81-14.44-29,.66-8.94,10.06-18.71,6.76-27.41-3.61-9.54-21.67-11.41-30.22-14.17-2.34-.76-4.39-1.91-6.65-2.71-1.22-.43-5.47-2.1-4.62.41,9.46,6.24,20.24,13.1,24.35,24.25,5.52,14.99-.1,34.76-12.54,44.69-6.18,4.94-14.03,7.1-20.48,11.67-9.72,6.89-16.27,18.11-27.46,22.94-8.08,3.49-19.74,4.46-27.92.96-11.29-4.83-17.03-17.82-28.4-22.48-13.87-5.69-17.74,4.82-27.04,11.59-24.16,17.6-47.27,1.72-66.07-14.71-8.05-7.04-15.58-14.68-22.7-22.65-6.05-2.99-4.63,6.86-8.9,7.59-5.33.91-9.18-6.32-12.67-9.3-1.58-1.35-8.2-6.22-8.27-1.57-.04,2.6,1.92,6.41,2.16,9.37.76,9.3-2.96,21.51-9.12,28.55-8.99,10.27-27.05,12.62-39.95,14.04-25.54,2.82-63.68,4.83-74.33-24.77-.82-2.27-1.34-4.62-2.09-6.91.24-2.73-.32-5.98,0-8.64,1.09-9.08,11.4-17.98,17.16-24.48,11.22-12.65,16.72-29.38,30.9-39.42,16.68-11.8,44.3-15.59,62.57-5.59,10.25,5.61,16.47,13.84,24.35,21.97,4.85,5.01,9.88,11.21,16.32,4.32,9.34-9.98,17.1-19.37,32.69-14.71,10.79,3.22,14.82,10.87,23.35,16.24,8.1,5.1,17.61,4.29,25.73,9.07,2.64,1.56,5.63,4.1,8.4,5.28.69.29,1.31.52,2.08.44.78-.8-2.16-4.13-2.76-4.8-6.11-6.9-13.67-10.61-17.68-19.51-8.57-19-7.39-54.38,11-67.56,17.82-12.76,26.5,4.76,42.31,8.48,9.26,2.18,19.93.48,28.65,4.71,3.43,1.66,6.1,5.1,10.09,5.69,2.27-2.67.32-6.65.13-9.91-.62-10.51,3.2-18.56,11.55-24.7,3.79-2.78,8.21-4.8,11.74-7.94,4.62-4.13,7.57-10.05,12.36-14.28,8.38-7.38,24.05-13.31,35.15-14.17h12.72ZM1079.01,1010.39c-2.66,2.56.98,6.17,2.8,7.96,4.12,4.06,9.8,8.71,15.04,11.12,7.1,3.27,15.36,4.68,19.56,12.11,1.4,2.47,2.03,5.42,3.35,7.93,2.3,4.38,3.46,3.27,3.81-1.17.99-12.7-7.64-14.85-16.35-20.61-3.44-2.27-7.49-5.19-10.53-7.95-4.27-3.86-8.73-11.42-15.37-10.34-.67.11-1.82.46-2.31.93Z"/></svg></a>
+<button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+<div class="links" id="links"><a href="#seat">The seat</a><a href="#outside">Why outside</a><a href="#vibe">The vibe</a><a href="#valley">The valley</a><a href="#story">Our story</a><a href="#order" class="btn">Build your Moss</a></div>
+</div></nav>
+
+<style>html{background:#F3F3F3}#sv-load line[stroke="var(--soft)"]{display:none}
+#track{height:220vh}.stick{position:sticky;top:72px;min-height:calc(100vh - 72px);display:flex;align-items:center}
+.hero{width:100%;row-gap:24px;align-items:center}.hero .t{grid-column:1/6;display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+.hero svg{grid-column:6/13;width:100%;height:auto}
+.states{display:flex;gap:8px}.states span{padding:8px 16px;font-weight:500;background:var(--white)}.states span.on{background:var(--ink);color:var(--gray)}
+@media(max-width:800px){#track{height:190vh}}
+</style>
+<header id="top" class="grid"><div id="track"><div class="stick"><div class="g hero">
+<div class="t">
+<h1>Is it a chair? Is it a backpack? It’s Moss.</h1>
+<p class="l">A seat you carry like a backpack. Open it on the grass, stay as long as you want, and take everything home with you. Even the trash.</p>
+<a href="#order" class="btn">Build your Moss</a>
+</div>
+<svg id="sv-hero" viewBox="0 0 680 300" role="img" aria-label="Line drawing of Moss that opens from backpack, to chair, to bed as you scroll"></svg>
+</div></div></div></header>
+
+<img src="img/board.jpg" alt="Moss brand board: three Moss seats in color blocks on wood chips, posters, bottle sleeves, pouches, caps and the Moss logo" style="display:block;width:100%;height:auto">
+
+<style>html{background:#F3F3F3}#sv-load line[stroke="var(--soft)"]{display:none}
+#seat-track{height:400vh}.seat-pin{position:sticky;top:72px;height:calc(100vh - 72px);align-content:center;row-gap:24px}
+.seat-h{grid-column:1/13}#sv-demo{grid-column:1/9;width:100%;height:auto;max-height:calc(100vh - 220px)}
+.seat-txt{grid-column:9/13;align-self:center;display:flex;flex-direction:column;gap:16px;transition:opacity .25s}.seat-txt b{font:500 32px/1.2 'The Basics',Ratzif,sans-serif}.seat-txt p{font-size:20px;line-height:1.2;margin:0}.seat-txt.fade{opacity:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:800px){.seat-pin{align-content:start;padding-top:24px}#sv-demo,.seat-txt,.seat-h{grid-column:1/5}#sv-demo{max-height:45vh}.seat-txt b{font-size:28px}}
+</style>
+<section id="seat" class="white"><div id="seat-track"><div class="seat-pin g">
+<h2 class="seat-h">One bag. One seat.</h2>
+<svg id="sv-demo" viewBox="180 96 316 168" aria-hidden="true"></svg>
+<div class="seat-txt" aria-hidden="true"><b id="st-t"></b><p id="st-p"></p></div>
+<ol class="sr" id="st-all"></ol>
+</div></div></section>
+
+<section id="outside" class="grid"><div class="g" style="row-gap:48px">
+<h2 style="grid-column:1/9">Most of us spend less than an hour outside on a workday.</h2>
+<div style="grid-column:1/5;display:flex;flex-direction:column;gap:8px"><p class="l"><a href="https://www.sciencedaily.com/releases/2019/06/190613095227.htm" title="Source: University of Exeter, Scientific Reports, 2019"><b>2 hours</b></a> a week in nature is the magic number for feeling good. One long lunch on the grass and you’re halfway there.</p></div>
+<div style="grid-column:5/9;display:flex;flex-direction:column;gap:8px"><p class="l"><a href="https://keyt.com/lifestyle/stacker-lifestyle/2025/09/19/gen-z-spends-15-minutes-less-outside-per-day-than-gen-x/" title="Source: OnePoll survey of 2,000 US adults, 2025"><b>49 minutes</b></a> is all the outside Gen Z gets on a weekday, and most of it is the commute.</p></div>
+<div style="grid-column:9/13;display:flex;flex-direction:column;gap:8px"><p class="l"><a href="https://arxiv.org/pdf/2303.06186" title="Source: Survey of Working Arrangements and Attitudes, 2023"><b>1 in 3</b></a> remote work hours already happens outside the home. The office is wherever you open your laptop.</p></div>
+</div></section>
+
+<style>html{background:#F3F3F3}#sv-load line[stroke="var(--soft)"]{display:none}
+.vals{grid-column:1/7;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 24px}.vals div{display:flex;flex-direction:column;gap:8px}
+.pal{grid-column:8/13;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.pal div{display:flex;flex-direction:column;gap:8px}.pal i{display:block;aspect-ratio:1/3}.pal p{font-size:12px;line-height:1.2}
+@media(max-width:800px){.vals{grid-template-columns:1fr;gap:24px}.pal{grid-template-columns:repeat(4,minmax(0,1fr))}.pal i{aspect-ratio:1/1}}
+</style>
+<section id="vibe" class="white"><div class="g" style="row-gap:48px">
+<h2 style="grid-column:1/9">Blend into nature. Stand out within it.</h2>
+<div class="vals">
+<div><p class="l"><b>Smart simplicity</b></p><p>Few parts. Easy movements. No fuss.</p></div>
+<div><p class="l"><b>Adaptable</b></p><p>Adjust. Connect. Make it yours.</p></div>
+<div><p class="l"><b>Freedom</b></p><p>Go anywhere. Stop anywhere.</p></div>
+<div><p class="l"><b>Connection</b></p><p>Less distraction. More connection.</p></div>
+</div>
+<div class="pal" id="pal"></div>
+</div></section>
+
+<section id="valley" class="grid"><div class="g" style="row-gap:24px;align-items:center">
+<div style="grid-column:1/7;aspect-ratio:4/3;background:#B0CFC7;color:#134F47;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px"><b>Photo of the gazelles coming soon</b></div>
+<div style="grid-column:8/13;display:flex;flex-direction:column;gap:24px">
+<h2>Our favorite living room has 110 gazelles in it.</h2>
+<p>Gazelle Valley is Jerusalem’s biggest urban nature park: 250 dunams of meadows and ponds that the neighbors saved from a housing plan. It opened in 2015 with 3 gazelles. Today there are about 110.</p>
+<p>It’s free, every day, in daylight. It also has no trash bins, on purpose. That’s why every Moss comes with a trash pouch.</p>
+<p><b>Please don’t feed the gazelles your snacks. They have their own.</b></p>
+</div>
+</div></section>
+
+<section id="story" class="white"><div class="g" style="row-gap:24px">
+<div style="grid-column:1/6;display:flex;flex-direction:column;gap:8px"><img src="img/team.jpg" alt="Anya and Ghadeer at a cafe table full of empty plates, on the day they scouted Gazelle Valley" style="display:block;width:100%;aspect-ratio:4/5;object-fit:cover"></div>
+<div style="grid-column:7/13;display:flex;flex-direction:column;gap:24px;align-self:center">
+<h2>Two friends from Bezalel who grew up in Jerusalem.</h2>
+<p class="l">In Jerusalem, nature is always right there. You can see the hills from the bus stop. Actually getting out to them is another story: a car, a plan, a group chat and a free Saturday. So most of the time, you end up craving green from inside the city.</p>
+<p class="l">We made Moss to close that gap. We want people to be more grounded, literally: sitting on the grass in the park around the corner, for an hour or the whole afternoon. No big trip, no planning. Just a seat on your back and the closest patch of green.</p>
+<p class="l">Basically, we want sitting in a park to feel normal again.</p>
+</div>
+</div></section>
+
+<style>html{background:#F3F3F3}#sv-load line[stroke="var(--soft)"]{display:none}
+.prev{grid-column:1/8;position:sticky;top:96px;align-self:start;background:none;padding:0;display:flex;flex-direction:column;gap:24px}
+#sv-prev{width:100%;height:auto}#spinbox{position:relative;cursor:grab;touch-action:pan-y}#spinbox:active{cursor:grabbing}#cv,#spinbox .flat{display:block;width:100%;height:auto}#spin-load{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-weight:500}.prev .s,.recipe span{color:#555555}
+.recipe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}.recipe p{display:flex;flex-direction:column}.recipe span{font-size:12px;line-height:1.2;color:var(--muted)}
+.mpanel{display:flex;flex-direction:column;gap:8px}.hits{display:flex;flex-direction:column}.hits button{text-align:start;background:none;border:0;padding:12px 16px;font:16px/1.2 Ratzif,Arial,sans-serif;color:var(--ink);cursor:pointer}.hits button:hover{background:var(--grid)}.hits span,.pending span,.mylist span{font-size:16px;line-height:1.2}
+#jmap{width:100%;height:auto;background:var(--white);cursor:crosshair;touch-action:manipulation}.two-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.two-in div{display:flex;flex-direction:column;gap:8px}
+.pending{background:var(--white);padding:16px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}.mylist{display:flex;flex-direction:column;gap:8px}.mylist div{display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;padding:12px 0}.mylist button{background:none;border:0;color:var(--ink);font:500 16px/1.2 Ratzif,Arial,sans-serif;text-decoration:underline;cursor:pointer;padding:8px 0}
+.mode{border:0;font:500 16px/1.2 Ratzif,Arial,sans-serif;color:var(--ink)}.mode[aria-pressed=true]{background:var(--ink);color:var(--gray)}
+#done{grid-column:9/13}form{display:flex;flex-direction:column;gap:48px}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}legend,.q{font-size:20px;line-height:1.2;font-weight:500;padding:0;margin-bottom:16px}
+.prods{display:flex;flex-wrap:wrap;gap:8px}.opt{position:relative;padding:12px 16px;background:none;font-weight:500;cursor:pointer}.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt:has(input:checked){background:var(--ink);color:var(--gray)}.opt:has(input:focus-visible),.sw:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:4px}
+.part{display:flex;flex-direction:column;gap:8px}.sws{display:flex;flex-wrap:wrap;gap:8px}
+.sw{position:relative;width:44px;padding-bottom:32px;cursor:pointer}.sw i{display:block;width:44px;height:44px;border-radius:22px;border:0;transform:scale(.8);transition:transform .15s}.sw input{position:absolute;top:0;left:0;width:44px;height:44px;opacity:0;margin:0;cursor:pointer}.sw:has(input:checked) i{transform:scale(1)}.sw span{position:absolute;top:52px;left:0;white-space:nowrap;visibility:hidden;font-size:16px;line-height:1.2}.sw:has(input:checked) span{visibility:visible}.sws .sw:nth-last-child(-n+2) span{left:auto;right:0}
+input[type=text]{font:16px/1.2 Ratzif,Arial,sans-serif;padding:12px 0;border:0;outline:0;background:none;color:var(--ink);width:100%}input[type=text]::placeholder{color:#767676}input[type=text]:focus-visible{outline:3px solid var(--blue);outline-offset:4px}input[aria-invalid=true]{color:var(--err)}
+.err{color:var(--err);font-weight:500;min-height:24px}
+form,#done{grid-column:9/13}
+#done{background:var(--verdant);color:#F3F3F3;padding:48px 32px;display:flex;flex-direction:column;gap:24px;align-items:flex-start;align-self:start}#done .btn{background:#F3F3F3;color:#161616}
+</style>
+<section id="order" class="grid"><div class="g" style="row-gap:48px">
+<div style="grid-column:1/9;display:flex;flex-direction:column;gap:24px"><h2>Build your Moss.</h2><p class="l">Drag the chair to see every side. Pick your colors, then add the spots where you’ll use it.</p></div>
+<div class="prev">
+<div id="spinbox"><canvas id="cv" width="768" height="768" role="img" aria-label="3D view of your Moss. Drag or use the arrow keys to turn it." tabindex="0"></canvas><p id="spin-load" aria-live="polite">Loading the 3D view</p></div>
+
+</div>
+<form id="form" novalidate>
+<fieldset><legend>What goes on your Moss?</legend><div class="prods" id="prods"></div></fieldset>
+<fieldset><legend>Pick your colors</legend><div id="parts" style="display:flex;flex-direction:column;gap:24px"></div></fieldset>
+<div style="display:flex;flex-direction:column;gap:8px"><label for="name" class="q" style="margin:0">Your name</label><input id="name" name="name" type="text" autocomplete="given-name" placeholder="First name is plenty" aria-describedby="name-err"><p id="name-err" class="err" aria-live="polite"></p></div>
+<fieldset aria-describedby="spot-err"><legend>Where will you moss?</legend>
+<p>Add up to 5 spots to your list. Search Jerusalem, tap the map, or type coordinates.</p>
+<div class="prods" role="group" aria-label="How to add a spot"><button type="button" class="mode opt" data-m="search" aria-pressed="true">Search</button><button type="button" class="mode opt" data-m="map" aria-pressed="false">Map</button><button type="button" class="mode opt" data-m="coords" aria-pressed="false">Coordinates</button></div>
+<div id="m-search" class="mpanel"><label for="q"><b>Search Jerusalem</b></label><input id="q" type="text" autocomplete="off" placeholder="Try Sacher, Gazelle, Hamesila" aria-controls="hits"><div id="hits" class="hits"></div></div>
+<div id="m-map" class="mpanel" hidden><svg id="jmap" viewBox="0 0 452 400" role="img" aria-label="Simplified map of Jerusalem. Tap to place a pin." tabindex="0"></svg><p id="map-hint">Tap the map to drop a pin. Green dots are parks you can tap too.</p></div>
+<div id="m-coords" class="mpanel" hidden><div class="two-in"><div><label for="lat"><b>Latitude</b></label><input id="lat" type="text" inputmode="decimal" placeholder="31.7643"></div><div><label for="lng"><b>Longitude</b></label><input id="lng" type="text" inputmode="decimal" placeholder="35.1939"></div></div></div>
+<div id="pending" class="pending" hidden><p><b id="pend-name"></b><br><span id="pend-xy"></span></p><label for="pname"><b>Name this spot</b></label><input id="pname" type="text" placeholder="My bench under the olive tree"><button type="button" class="btn" id="add-spot">Add to my list</button></div>
+<div id="mylist" class="mylist" aria-live="polite"></div>
+<p id="spot-err" class="err" aria-live="polite"></p></fieldset>
+<div class="tagwrap"><p><b>Your tag</b></p><svg id="tag" viewBox="0 -8 640 490" role="img" aria-label="Your tag"><text class="nm" id="t-name" x="0" y="200"></text><text class="sl" x="98.4" y="278.3">CHASE THE OPEN AIR</text><text class="sl" x="94.6" y="331.5">STOP. DROP. UNFOLD.</text><text class="dt" id="t-wx" x="522.7" y="388.4" text-anchor="end"></text><text class="dt" id="t-co" x="522.7" y="426.8" text-anchor="end"></text><text class="nb" id="t-yr" x="210.4" y="466.9"></text><text class="nb" id="t-no" x="393.5" y="466.9">001</text></svg></div>
+<div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start"><button class="btn" type="submit">Place my order</button></div>
+</form>
+<div id="done" hidden role="status" tabindex="-1"><h2 id="done-h"></h2><p class="l" id="done-p"></p><a class="btn" id="tally" href="https://tally.so" target="_blank" rel="noopener">Finish my order</a><button class="btn" type="button" id="again" style="background:none;color:#F3F3F3;padding:16px 0;text-decoration:underline">Start over</button></div>
+</div></section>
+
+<footer class="white" style="padding:64px 0"><div class="g" style="row-gap:24px;align-items:end">
+<div style="grid-column:1/9;display:flex;flex-direction:column;gap:8px"><h2>Less scrolling. More strolling.</h2></div>
+<div style="grid-column:9/13;display:flex;gap:24px;justify-content:flex-end;flex-wrap:wrap;font-weight:500"><a href="#seat">The seat</a><a href="#order">Order</a><a href="#top">Back to top</a></div>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COLORS=[['Verdant','#134F47'],['Moss','#1C2922'],['Chartreuse','#CAC444'],['Serene','#B0CFC7'],['Royal Blue','#4D53AE'],['Crimson','#F94721'],['Porcelain','#F2E9DE']];
+const cname=h=>(COLORS.find(c=>c[1]===h)||[''])[0];
+const dark=(h,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*(1-k)).toString(16).padStart(2,'0')).join('');
+
+function geom(v){
+const L=128,H={x:330,y:246},HALF=100,rad=a=>a*Math.PI/180,dir=a=>({x:Math.cos(rad(a)),y:-Math.sin(rad(a))});
+const ease=x=>x<.5?2*x*x:1-((-2*x+2)**2)/2,seg=(t,a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a)));
+const lerp=(a,b,k)=>({x:a.x+(b.x-a.x)*k,y:a.y+(b.y-a.y)*k}),add=(p,d,s)=>({x:p.x+d.x*s,y:p.y+d.y*s});
+const u=(a,e)=>{const d=Math.hypot(e.x-a.x,e.y-a.y)||1;return{x:(e.x-a.x)/d,y:(e.y-a.y)/d}};
+const t=v/100,rho=90*(1-ease(seg(t,0,.2))),phi=105*ease(seg(t,.25,.6))+75*ease(seg(t,.68,1));
+const ds=dir(rho),db=dir(rho+phi),k=8*Math.max(0,1-phi/25);
+const S=add(H,ds,L),Hb=add(H,dir(rho+90),k),B=add(Hb,db,L),nb=dir(rho+phi-90),ns=dir(rho+90);
+const aA=add(B,nb,7),aB=add(S,ns,7),rA=add(add(B,db,-HALF),nb,7),rB=add(add(S,ds,-HALF),ns,7),M=lerp(aA,aB,.5);
+const on=ease(seg(t,.48,.6))*(1-ease(seg(t,.64,.72))),eA=lerp(rA,M,on),eB=lerp(rB,M,on),g=4*(1-on);
+return{H,S,Hb,B,aA,aB,eA,eB,cA:add(eA,u(aA,eA),-4-g),cB:add(eB,u(aB,eB),-4-g),cordO:1-seg(t,0,.15),name:t<.18?0:t<.8?1:2};
+}
+function draw(id,v){
+const g=geom(v),f=n=>n.toFixed(1),l=(a,b,w)=>`<line x1="${f(a.x)}" y1="${f(a.y)}" x2="${f(b.x)}" y2="${f(b.y)}" stroke="currentColor" stroke-width="${w}" stroke-linecap="${w>4?'round':'butt'}"/>`;
+const r=c=>`<rect x="${f(c.x-4)}" y="${f(c.y-4)}" width="8" height="8" rx="1" fill="currentColor"/>`;
+$(id).innerHTML=`<line x1="60" y1="250" x2="620" y2="250" stroke="var(--soft)" stroke-width="1"/><path d="M${f(g.S.x+6)} ${f(g.S.y+10)} Q${f(g.S.x+60)} ${f((g.S.y+g.H.y)/2)} ${f(g.H.x+6)} ${f(g.H.y-14)}" fill="none" stroke="currentColor" stroke-width="2" opacity="${g.cordO.toFixed(2)}"/>`+l(g.H,g.S,8)+l(g.Hb,g.B,8)+l(g.aA,g.eA,2)+l(g.aB,g.eB,2)+r(g.cA)+r(g.cB);
+return g.name;
+}
+
+const ld=$('loader');
+if(reduce){ld.remove()}else{const t0=performance.now();const tick=ts=>{const e=ts-t0;if(e>2800){ld.classList.add('gone');setTimeout(()=>ld.remove(),450);return}const q=(e/1400)%2;draw('sv-load',(q<1?q:2-q)*100);requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+
+const menu=$('menu'),links=$('links');
+menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o);menu.textContent=o?'Close':'Menu'});
+links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='Menu'}});
+
+const track=$('track');let last=-1;
+function onScroll(){const r=track.getBoundingClientRect(),span=r.height-innerHeight+72;const p=Math.min(1,Math.max(0,(72-r.top)/span));const v=Math.round(p*400)/4;if(v===last)return;last=v;draw('sv-hero',v)}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+const STEPS=[['Carry it','Snacks, laptop, the book you swear you’ll finish this time. It all rides on your back.',0],['Unfold it','Found your spot? Tip it down and open it up. Your bag is now your seat.',40],['Make it yours','Clasp the straps for a chair: sit up for emails, lean back for the podcast, rock a little for the vibes.',62],['Lie flat','Unclasp and open it all the way for a nap. Then trash in the pouch, Moss on your back, and go.',100]];
+$('st-all').innerHTML=STEPS.map(x=>`<li>${x[0]}. ${x[1]}</li>`).join('');
+const stTrack=$('seat-track');let stI=-1,stV=-1;
+function seatScroll(){const r=stTrack.getBoundingClientRect(),span=r.height-innerHeight;const p=Math.min(1,Math.max(0,-r.top/span));
+const K=[.12,.37,.62,.87],V=STEPS.map(x=>x[2]);let v=V[0];
+if(p>=K[3])v=V[3];else for(let k=0;k<3;k++)if(p>=K[k]&&p<K[k+1]){const f=(p-K[k])/(K[k+1]-K[k]);const e=f<.5?2*f*f:1-2*(1-f)*(1-f);v=V[k]+(V[k+1]-V[k])*e}
+v=Math.round(v*4)/4;if(v!==stV){stV=v;draw('sv-demo',v)}
+const i=Math.min(3,Math.floor(p*4));if(i!==stI){const first=stI<0;stI=i;const t=document.querySelector('.seat-txt');
+const set=()=>{$('st-t').textContent=STEPS[i][0];$('st-p').textContent=STEPS[i][1];t.classList.remove('fade')};if(first||reduce)set();else{t.classList.add('fade');setTimeout(set,200)}}}
+addEventListener('scroll',seatScroll,{passive:true});addEventListener('resize',seatScroll);seatScroll();
+
+$('pal').innerHTML=COLORS.map(c=>`<div><i style="background:${c[1]}" title="${c[0]}, ${c[1]}"></i></div>`).join('');
+
+const ADDS=[['sleeve','Bottle sleeve'],['pouch','Snack and trash pouch'],['loop','Key loop']];
+const DEF={sleeve:true,pouch:true,loop:false,back:'#134F47',seat:'#B0CFC7',straps:'#CAC444',addon:'#4D53AE',main:'#4D53AE',accent:'#CAC444'};
+const st={...DEF};
+const setKey=()=>st.sleeve&&st.pouch?'both':st.sleeve?'bottle':st.pouch?'trash':'none';
+const addonName=()=>st.sleeve&&st.pouch?'Pouch and bottle sleeve':st.sleeve?'Bottle sleeve':'Snack and trash pouch';
+$('prods').innerHTML=ADDS.map(p=>`<label class="opt"><input type="checkbox" name="${p[0]}" id="add-${p[0]}" ${DEF[p[0]]?'checked':''}>${p[1]}</label>`).join('');
+
+const list=()=>[['back','Fabric'],['straps','Straps and cords']].concat(st.sleeve||st.pouch?[['addon',addonName()]]:[]);
+function parts(){$('parts').innerHTML=list().map(d=>`<div class="part" role="group" aria-labelledby="lab-${d[0]}"><p id="lab-${d[0]}"><b>${d[1]}</b></p><div class="sws">${COLORS.map(c=>`<label class="sw" title="${c[0]}"><input type="radio" name="${d[0]}" id="${d[0]}-${c[0].replace(' ','')}" value="${c[1]}" aria-label="${d[1]}: ${c[0]}" ${st[d[0]]===c[1]?'checked':''}><i style="background:${c[1]}${c[1]==='#F2E9DE'?';box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)':''}"></i><span>${c[0]}</span></label>`).join('')}</div></div>`).join('')}
+function summary(){const a=ADDS.filter(x=>st[x[0]]).map(x=>x[1].toLowerCase());return `Moss seat: ${cname(st.back)} fabric, ${cname(st.straps)} straps`+(st.sleeve||st.pouch?`, ${cname(st.addon)} ${addonName().toLowerCase()}`:'')+(a.length?`. Add-ons: ${a.join(', ')}`:'. No add-ons')}
+function preview(){spin.set(setKey());$('cv').setAttribute('aria-label','3D view of your Moss, drag or use the arrow keys to turn it. '+summary())}
+const spin=(()=>{
+const N=100,cv=$('cv'),box=$('spinbox'),SETS={};let key=null,imgs=[],masks=[];let ready=0,ang=0,vel=0,raf=0,gl=null,prog,tex=[],cur=[-1,-1];
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+const pad=n=>String(n).padStart(3,'0');
+function img(src){return new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src})}
+async function load(src){try{const res=await fetch(src);if(!res.ok)throw 0;return await createImageBitmap(await res.blob(),{premultiplyAlpha:'none'})}catch(e){return img(src)}}
+let flat=null;function toFlat(){if(flat)return;flat=document.createElement('canvas');flat.width=cv.width;flat.height=cv.height;flat.className='flat';cv.after(flat);cv.hidden=true;gl=null}
+function setup(){
+gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true});if(!gl)return false;
+const vs=`attribute vec2 p;varying vec2 uv;void main(){uv=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}`;
+const fs=`precision mediump float;varying vec2 uv;uniform sampler2D A,B,MA,MB;uniform float t;uniform vec3 C1,C3,C4;
+vec4 rc(sampler2D I,sampler2D M){vec4 q=texture2D(I,uv);float k=floor(texture2D(M,uv).r*255./60.+.5);vec3 c=q.rgb;float L=dot(c,vec3(.299,.587,.114));
+if(k==1.)c=min(C1*L/.739,1.);else if(k==3.)c=min(C3*L/.573,1.);else if(k==4.)c=min(C4*L/.376,1.);return vec4(c*q.a,q.a);}
+void main(){gl_FragColor=mix(rc(A,MA),rc(B,MB),t);}`;
+const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o};
+prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);
+if(!gl.getProgramParameter(prog,gl.LINK_STATUS))return false;gl.useProgram(prog);
+const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+const loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+['A','B','MA','MB'].forEach((n,i)=>{const tx=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tx);const f=i<2?gl.LINEAR:gl.NEAREST;
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,f);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,f);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+gl.uniform1i(gl.getUniformLocation(prog,n),i);tex.push(tx)});
+gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);return true}
+function up(slot,i){if(cur[slot]===i||!imgs[i])return;gl.activeTexture(gl.TEXTURE0+slot);gl.bindTexture(gl.TEXTURE_2D,tex[slot]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,imgs[i]);
+gl.activeTexture(gl.TEXTURE2+slot);gl.bindTexture(gl.TEXTURE_2D,tex[2+slot]);gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,gl.LUMINANCE,gl.UNSIGNED_BYTE,masks[i]);cur[slot]=i}
+function draw(){if(!imgs.length)return;if(flat){const a=((Math.round(ang)%N)+N)%N;if(imgs[a]){const c=flat.getContext('2d');c.clearRect(0,0,flat.width,flat.height);c.drawImage(imgs[a],0,0,flat.width,flat.height)}return}if(!gl)return;try{const a=((Math.round(ang)%N)+N)%N,i0=a,i1=a;const t=0;
+if(!masks[i0])return;up(0,i0);if(t>0)up(1,i1);
+gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+gl.uniform1f(gl.getUniformLocation(prog,'t'),t>0?t:0);[['C1',st.back],['C3',st.straps],['C4',st.addon]].forEach(([n,h])=>gl.uniform3fv(gl.getUniformLocation(prog,n),rgb(h)));
+gl.drawArrays(gl.TRIANGLE_STRIP,0,4);if(gl.getError()!==gl.NO_ERROR)throw 0}catch(e){toFlat();draw()}}
+function tick(){ang+=vel;vel*=.94;draw();if(Math.abs(vel)>.02)raf=requestAnimationFrame(tick);else{raf=0;vel=0;ang=Math.round(ang);draw()}}
+let drag=null;
+box.addEventListener('pointerdown',e=>{drag={x:e.clientX,a:ang,t:performance.now(),lx:e.clientX};vel=0;cancelAnimationFrame(raf);raf=0;box.setPointerCapture(e.pointerId)});
+box.addEventListener('pointermove',e=>{if(!drag)return;const per=N/(box.clientWidth*1.5);const now=performance.now();const dv=(drag.lx-e.clientX)*per;vel=dv/Math.max(1,(now-drag.t)/16.7);drag.t=now;drag.lx=e.clientX;ang=drag.a+(drag.x-e.clientX)*per;draw()});
+const end=()=>{if(!drag)return;drag=null;if(!reduce&&Math.abs(vel)>.05&&!raf)raf=requestAnimationFrame(tick);else{ang=Math.round(ang);draw()}};
+box.addEventListener('pointerup',end);box.addEventListener('pointercancel',end);
+cv.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();ang+=e.key==='ArrowRight'?2:-2;draw()}});
+if(!setup())toFlat();
+function get(k){if(SETS[k])return SETS[k];const o={imgs:new Array(N),masks:new Array(N),done:0,q:[0,1,2,3]};SETS[k]=o;return o}
+let busy=0;
+async function sheet(k,o,j){const[F,M]=await Promise.all([load(`spin/${k}/F${j}.webp`),load(`spin/${k}/M${j}.png`)]);if(!F||!M)return;
+for(let x=0;x<25;x++){const sx=(x%5)*768,sy=Math.floor(x/5)*768,i=j*25+x;try{const[a,b]=await Promise.all([createImageBitmap(F,sx,sy,768,768,{premultiplyAlpha:'none'}),createImageBitmap(M,sx,sy,768,768)]);o.imgs[i]=a;o.masks[i]=b}catch(e){}o.done++}
+if(k===key){draw();status()}}
+async function pump(){if(busy)return;busy=1;
+const next=()=>{const c=SETS[key];if(c&&c.q.length)return[key,c];for(const k of ['both','none','bottle','trash']){const o=get(k);if(o.q.length)return[k,o]}return null};
+async function worker(){let n;while(n=next()){const[k,o]=n,j=o.q.shift();await sheet(k,o,j)}}
+await Promise.all([worker(),worker()]);busy=0}
+function status(){const o=SETS[key],el=$('spin-load');if(o.done<N){el.hidden=false;el.textContent=`Loading the 3D view, ${Math.round(o.done/N*100)}%`}else{el.hidden=true;draw()}}
+function set(k){if(k!==key){key=k;const o=get(k);const c=Math.floor((((Math.round(ang)%N)+N)%N)/25),ix=o.q.indexOf(c);if(ix>0){o.q.splice(ix,1);o.q.unshift(c)}imgs=o.imgs;masks=o.masks;cur=[-1,-1];status();pump()}draw()}
+return{draw,set}})();
+const TALLY='https://tally.so/r/YOUR-FORM-ID';
+const form=$('form');
+form.addEventListener('change',e=>{
+const n=e.target.name;
+if(n==='sleeve'||n==='pouch'||n==='loop'){st[n]=e.target.checked;parts()}
+else if(n in DEF){st[n]=e.target.value}
+preview();
+});
+$('name').addEventListener('input',()=>{$('name-err').textContent='';$('name').removeAttribute('aria-invalid')});
+form.addEventListener('submit',e=>{
+e.preventDefault();
+const name=$('name').value.trim();let bad=null;
+if(!name){$('name-err').textContent='Add your name so we know whose Moss this is.';$('name').setAttribute('aria-invalid','true');bad=$('name')}
+if(!spots.length){$('spot-err').textContent='Add at least one spot to your list.';bad=bad||$('q')}
+if(bad){bad.focus();return}
+$('done-h').textContent=`Almost there, ${name}.`;
+$('done-p').textContent=`${summary()}. One short form left: where you live, how to reach you, and how long you’d wait for your Moss.`;
+const q=new URLSearchParams({tag_weather:$('t-wx').textContent,tag_coordinates:$('t-co').textContent,name:name,product:'Moss seat'+ADDS.filter(x=>st[x[0]]).map(x=>' + '+x[1]).join(''),colors:summary(),spots:spots.map(x=>`${x.name} (${x.lat.toFixed(4)}, ${x.lng.toFixed(4)})`).join('; ')});
+$('tally').href=TALLY+'?'+q.toString();
+form.hidden=true;$('done').hidden=false;$('done').focus();
+});
+$('again').addEventListener('click',()=>{form.reset();spots.length=0;renderList();Object.assign(st,DEF);parts();preview();$('other-wrap').hidden=true;$('done').hidden=true;form.hidden=false;$('name').focus()});
+parts();preview();
+/* spots */
+const PLACES=[['Gazelle Valley',31.7643,35.1939],['Sacher Park',31.7808,35.2047],['Jerusalem Botanical Garden',31.7714,35.1981],['Hamesila Park (Train Track Park)',31.7604,35.2186],['Liberty Bell Park',31.7695,35.2240],['Independence Park',31.7783,35.2183],['Wohl Rose Garden',31.7766,35.2048],['Valley of the Cross',31.7733,35.2075],['Haas Promenade (Armon HaNatziv)',31.7570,35.2290],['Bloomfield Garden',31.7720,35.2255],['Teddy Park',31.7735,35.2265],['Jerusalem Forest',31.7800,35.1700],['Ein Yael',31.7484,35.1688],['Hebrew University, Mount Scopus',31.7943,35.2448],['Old City, Jaffa Gate',31.7767,35.2276]];
+const BOX={w:35.15,e:35.27,n:31.82,s:31.73},VW=452,VH=400;
+const toXY=(la,ln)=>[(ln-BOX.w)/(BOX.e-BOX.w)*VW,(BOX.n-la)/(BOX.n-BOX.s)*VH];
+const fromXY=(x,y)=>[BOX.n-y/VH*(BOX.n-BOX.s),BOX.w+x/VW*(BOX.e-BOX.w)];
+const spots=[];let pend=null;
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(la,ln)=>`${la.toFixed(4)}, ${ln.toFixed(4)}`;
+try{const saved=JSON.parse(localStorage.getItem('moss-spots')||'[]');if(Array.isArray(saved))saved.slice(0,5).forEach(x=>{if(x&&typeof x.name==='string'&&isFinite(x.lat)&&isFinite(x.lng))spots.push({name:x.name.slice(0,60),lat:+x.lat,lng:+x.lng})})}catch(e){}
+function save(){try{localStorage.setItem('moss-spots',JSON.stringify(spots))}catch(e){}}
+function renderList(){$('mylist').innerHTML=spots.map((x,i)=>`<div><p><b>${esc(x.name)}</b><br><span>${fmt(x.lat,x.lng)}</span></p><button type="button" data-del="${i}" aria-label="Remove ${esc(x.name)}">Remove</button></div>`).join('');save();drawMap();tag()}
+const DIRS=['N','NE','E','SE','S','SW','W','NW'];
+function dm(v,p,n){let d=Math.floor(Math.abs(v)),m=Math.round((Math.abs(v)-d)*60);if(m===60){d++;m=0}return `${d}°${String(m).padStart(2,'0')}'${v>=0?p:n}`}
+function hash(x){x=Math.sin(x)*43758.5453;return x-Math.floor(x)}
+function estWx(la,ln,t){const MEAN=[9,10,12,16,20,22,24,24,23,20,15,11];const mo=t.getMonth(),h=t.getHours()+t.getMinutes()/60;
+const seed=Math.floor(t.getTime()/36e5)+la*100+ln*10;const temp=MEAN[mo]+4.5*Math.cos((h-14)/24*2*Math.PI)+(hash(seed)-.5)*3;
+const dir=hash(seed+1)<.6?(hash(seed+2)<.5?'W':'NW'):DIRS[Math.floor(hash(seed+3)*8)];const sp=6+Math.round(hash(seed+4)*14+(h>11&&h<18?4:0));return{t:Math.round(temp),d:dir,s:sp}}
+let wxKey='',wx=null;
+async function getWx(la,ln){const k=la.toFixed(2)+ln.toFixed(2);if(k===wxKey&&wx)return wx;wxKey=k;
+try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${ln}&current=temperature_2m,wind_speed_10m,wind_direction_10m`);const j=await r.json();const c=j.current;
+wx={t:Math.round(c.temperature_2m),d:DIRS[Math.round(c.wind_direction_10m/45)%8],s:Math.round(c.wind_speed_10m)}}catch(e){wx=estWx(la,ln,new Date())}return wx}
+function fitName(){const t=$('t-name');t.removeAttribute('transform');const b=t.getBBox();if(!b.width)return;const sc=Math.min(634/b.width,215/b.height,1.6);
+t.setAttribute('transform',`translate(${317-(b.x+b.width/2)*sc} ${107-(b.y+b.height/2)*sc}) scale(${sc})`)}
+async function tag(){const nm=$('name').value.trim()||'Your name';$('t-name').textContent=nm;fitName();
+const s0=spots[0]||{lat:31.7643,lng:35.1939,name:'Gazelle Valley'};
+const a=dm(s0.lat,'N','S')+' — ',b=dm(s0.lng,'E','W')+']';const co=$('t-co');co.textContent='['+a+b;
+const w=await getWx(s0.lat,s0.lng);$('t-wx').textContent=`${w.t}°C / WIND: ${w.d} ${w.s} KM/H`;
+$('t-yr').textContent=new Date().getFullYear();
+try{const left=522.7-co.getComputedTextLength();$('t-yr').setAttribute('x',left.toFixed(1));$('t-no').setAttribute('x',(left+co.getSubStringLength(0,a.length+1)).toFixed(1))}catch(e){}
+$('tag').setAttribute('aria-label',`Your tag: ${nm}. Chase the open air. Stop. Drop. Unfold. ${$('t-wx').textContent}. ${co.textContent}. ${$('t-yr').textContent}, number 001.`)}
+$('name').addEventListener('input',tag);document.fonts&&document.fonts.ready.then(tag);
+
+function setPend(name,la,ln){pend={lat:la,lng:ln};$('pending').hidden=false;$('pend-name').textContent=name||('Spot '+(spots.length+1));$('pend-xy').textContent=fmt(la,ln);$('pname').value=name||'';drawMap()}
+function drawMap(){
+const dots=PLACES.map(p=>{const [x,y]=toXY(p[1],p[2]);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="#134F47" data-p="${p[0]}"><title>${p[0]}</title></circle>`}).join('');
+const mine=spots.map(sp=>{const [x,y]=toXY(sp.lat,sp.lng);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="#CAC444" stroke="#161616" stroke-width="2"/>`}).join('');
+let pin='';if(pend){const [x,y]=toXY(pend.lat,pend.lng);pin=`<path d="M${x.toFixed(1)} ${y.toFixed(1)} l-9 -18 a10 10 0 1 1 18 0 z" fill="#4D53AE"/>`}
+const [ox,oy]=toXY(31.7767,35.2345);
+let gl='';for(let i=48;i<VW;i+=48)gl+=`<line x1="${i}" y1="0" x2="${i}" y2="${VH}" stroke="var(--grid)"/>`;for(let j=48;j<VH;j+=48)gl+=`<line x1="0" y1="${j}" x2="${VW}" y2="${j}" stroke="var(--grid)"/>`;
+$('jmap').innerHTML=gl+`<rect x="${(ox-14).toFixed(1)}" y="${(oy-12).toFixed(1)}" width="28" height="24" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="${(ox-14).toFixed(1)}" y="${(oy-18).toFixed(1)}" font-size="12" fill="var(--ink)" font-family="Ratzif,Arial,sans-serif">Old City</text>`+dots+mine+pin;
+}
+document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.mode').forEach(x=>x.setAttribute('aria-pressed',x===b));['search','map','coords'].forEach(m=>$('m-'+m).hidden=m!==b.dataset.m)}));
+$('q').addEventListener('input',()=>{const q=$('q').value.trim().toLowerCase();const hits=q?PLACES.filter(p=>p[0].toLowerCase().includes(q)).slice(0,6):[];$('hits').innerHTML=hits.map(p=>`<button type="button" data-p="${p[0]}">${p[0]}<br><span>${fmt(p[1],p[2])}</span></button>`).join('')+(q&&!hits.length?'<p>No match in Jerusalem yet. Try the map or type coordinates.</p>':'')});
+$('hits').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=PLACES.find(x=>x[0]===b.dataset.p);setPend(p[0],p[1],p[2]);$('hits').innerHTML='';$('q').value=''});
+$('jmap').addEventListener('click',e=>{const c=e.target.closest('circle[data-p]');if(c){const p=PLACES.find(x=>x[0]===c.dataset.p);setPend(p[0],p[1],p[2]);return}const r=$('jmap').getBoundingClientRect();const x=(e.clientX-r.left)/r.width*VW,y=(e.clientY-r.top)/r.height*VH;const [la,ln]=fromXY(x,y);setPend('',la,ln)});
+function coordCheck(){const la=parseFloat($('lat').value),ln=parseFloat($('lng').value);if($('lat').value&&$('lng').value){if(isFinite(la)&&isFinite(ln)&&la>=-90&&la<=90&&ln>=-180&&ln<=180){$('spot-err').textContent='';setPend('',la,ln)}else $('spot-err').textContent='Latitude goes from -90 to 90 and longitude from -180 to 180.'}}
+$('lat').addEventListener('change',coordCheck);$('lng').addEventListener('change',coordCheck);
+$('add-spot').addEventListener('click',()=>{if(!pend)return;if(spots.length>=5){$('spot-err').textContent='Your list is full. Remove a spot to add another.';return}const name=$('pname').value.trim()||$('pend-name').textContent;spots.push({name:name.slice(0,60),lat:pend.lat,lng:pend.lng});pend=null;$('pending').hidden=true;$('lat').value='';$('lng').value='';$('spot-err').textContent='';renderList()});
+$('mylist').addEventListener('click',e=>{const b=e.target.closest('button[data-del]');if(b){spots.splice(+b.dataset.del,1);renderList()}});
+renderList();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

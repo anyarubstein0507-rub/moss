@@ -25,7 +25,7 @@ section{padding:96px 0}a{color:inherit}:focus-visible{outline:3px solid var(--bl
 </head>
 <body>
 
-<style>html{background:#F3F3F3}#sv-load line[stroke="var(--soft)"]{display:none}#loader{position:fixed;inset:0;z-index:50;background:var(--gray);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .4s}#loader.gone{opacity:0;pointer-events:none}#loader svg{width:min(560px,88vw)}</style>
+<style>html{background:#F3F3F3}p,li,label,legend,b,span{text-wrap:pretty}h1,h2,h3,.seat-txt b{text-wrap:balance}svg line[stroke="var(--soft)"]{display:none}#loader{position:fixed;inset:0;z-index:50;background:var(--gray);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .4s}#loader.gone{opacity:0;pointer-events:none}#loader svg{width:min(560px,88vw)}</style>
 <div id="loader" class="grid" aria-hidden="true"><svg id="sv-load" viewBox="0 0 680 300"></svg><p><b>Unfolding your seat</b></p></div>
 
 <style>html{background:#F3F3F3}#sv-load line[stroke="var(--soft)"]{display:none}
@@ -62,7 +62,7 @@ nav,nav.grid,nav.white{position:sticky;top:0;z-index:20;background-color:var(--g
 <style>html{background:#F3F3F3}#sv-load line[stroke="var(--soft)"]{display:none}
 #seat-track{height:400vh}.seat-pin{position:sticky;top:72px;height:calc(100vh - 72px);align-content:center;row-gap:24px}
 .seat-h{grid-column:1/13}#sv-demo{grid-column:1/9;width:100%;height:auto;max-height:calc(100vh - 220px)}
-.seat-txt{grid-column:9/13;align-self:center;display:flex;flex-direction:column;gap:16px;transition:opacity .25s}.seat-txt b{font:500 32px/1.2 'The Basics',Ratzif,sans-serif}.seat-txt p{font-size:20px;line-height:1.2;margin:0}.seat-txt.fade{opacity:0}
+.seat-txt{grid-column:9/13;align-self:center;display:flex;flex-direction:column;gap:16px;}.seat-txt b{font:500 32px/1.2 'The Basics',Ratzif,sans-serif}.seat-txt p{font-size:20px;line-height:1.2;margin:0}.seat-txt.fade{opacity:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media(max-width:800px){.seat-pin{align-content:start;padding-top:24px}#sv-demo,.seat-txt,.seat-h{grid-column:1/5}#sv-demo{max-height:45vh}.seat-txt b{font-size:28px}}
 </style>
@@ -134,6 +134,35 @@ input[type=text]{font:16px/1.2 Ratzif,Arial,sans-serif;padding:12px 0;border:0;o
 .err{color:var(--err);font-weight:500;min-height:24px}
 form,#done{grid-column:9/13}
 #done{background:var(--verdant);color:#F3F3F3;padding:48px 32px;display:flex;flex-direction:column;gap:24px;align-items:flex-start;align-self:start}#done .btn{background:#F3F3F3;color:#161616}
+</style>
+<section id="clip" aria-label="Moss charm"><div class="cl-stage" id="cl-stage">
+<div class="cl-c cl-l" id="cl-l"><i></i><img src="img/clip-cord-l.webp" alt=""></div>
+<div class="cl-c cl-r" id="cl-r"><i></i><img src="img/clip-cord-r.webp" alt=""></div>
+<button type="button" class="cl-p" id="cl-p" aria-label="Unclip the Moss charm" aria-pressed="false"><img src="img/clip-pendant.webp" alt=""></button>
+</div></section>
+<style>
+#clip{padding:48px 0 64px;overflow-x:clip;position:relative;z-index:2}
+.cl-stage{position:relative;width:var(--sw,1000px);aspect-ratio:2172/724;margin-left:var(--sl,0px)}
+.cl-c{position:absolute;inset:0;transition:rotate .5s cubic-bezier(.3,1.3,.5,1)}
+.cl-c img,.cl-p img{position:absolute;display:block;pointer-events:none;user-select:none}
+.cl-c img{inset:0;width:100%;height:100%}
+.cl-c i{position:absolute;top:51.1%;height:11.74%;width:100vw}
+.cl-l i{right:100%;background:url(img/clip-strip-l.webp) repeat-x right/auto 100%}
+.cl-r i{left:100%;background:url(img/clip-strip-r.webp) repeat-x left/auto 100%}
+.cl-l{transform-origin:calc(-1 * var(--sl,0px)) 55.6%}
+.cl-r{transform-origin:calc(100% + var(--sr,0px)) 55.6%}
+.cl-p{position:absolute;left:26.38%;top:22.93%;width:46.04%;height:47.79%;padding:0;border:0;background:none;cursor:pointer;transform-origin:97.3% 69.1%}
+.cl-p img{width:217.2%;left:-57.3%;top:-47.98%}
+.cl-p.tw{animation:cl-tw .7s ease-out}
+@keyframes cl-tw{15%{rotate:-3deg}35%{rotate:2.2deg}55%{rotate:-1.2deg}75%{rotate:.6deg}100%{rotate:0deg}}
+#clip.open .cl-l{rotate:7deg}
+#clip.open .cl-p{animation:cl-sw 1.9s cubic-bezier(.3,.1,.3,1) forwards}
+@keyframes cl-sw{0%{rotate:0deg}38%{rotate:-108deg}58%{rotate:-82deg}74%{rotate:-99deg}87%{rotate:-91deg}100%{rotate:-95deg}}
+#clip.back .cl-p{animation:cl-bk .9s cubic-bezier(.3,.1,.3,1)}
+@keyframes cl-bk{0%{rotate:-95deg}55%{rotate:6deg}75%{rotate:-3deg}90%{rotate:1deg}100%{rotate:0deg}}
+#clip.back .cl-l{transition-delay:.35s}
+@media (hover:none),(pointer:coarse){.cl-p{cursor:default;pointer-events:none}.cl-c{transition:none}}
+@media (prefers-reduced-motion:reduce){.cl-p.tw,#clip.open .cl-p,#clip.back .cl-p{animation:none}#clip.open .cl-p{rotate:-95deg}}
 </style>
 <section id="order" class="grid"><div class="g" style="row-gap:48px">
 <div style="grid-column:1/9;display:flex;flex-direction:column;gap:24px"><h2>Build your Moss.</h2><p class="l">Drag the chair to see every side. Pick your colors, then add the spots where you’ll use it.</p></div>
@@ -211,8 +240,26 @@ const K=[.12,.37,.62,.87],V=STEPS.map(x=>x[2]);let v=V[0];
 if(p>=K[3])v=V[3];else for(let k=0;k<3;k++)if(p>=K[k]&&p<K[k+1]){const f=(p-K[k])/(K[k+1]-K[k]);const e=f<.5?2*f*f:1-2*(1-f)*(1-f);v=V[k]+(V[k+1]-V[k])*e}
 v=Math.round(v*4)/4;if(v!==stV){stV=v;draw('sv-demo',v)}
 const i=Math.min(3,Math.floor(p*4));if(i!==stI){const first=stI<0;stI=i;const t=document.querySelector('.seat-txt');
-const set=()=>{$('st-t').textContent=STEPS[i][0];$('st-p').textContent=STEPS[i][1];t.classList.remove('fade')};if(first||reduce)set();else{t.classList.add('fade');setTimeout(set,200)}}}
-addEventListener('scroll',seatScroll,{passive:true});addEventListener('resize',seatScroll);seatScroll();
+$('st-t').textContent=STEPS[i][0];$('st-p').textContent=STEPS[i][1];glue($('st-p'))}}
+
+function glue(el){const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,last=null;while(n=tw.nextNode())if(n.data.trim())last=n;if(!last)return;const t=last.data.replace(/\s+$/,'');const i=t.lastIndexOf(' ');if(i>0)last.data=t.slice(0,i)+'\u00a0'+t.slice(i+1)+last.data.slice(t.length)}
+document.querySelectorAll('main p,section p,li,legend,h1,h2,h3').forEach(glue);
+addEventListener('scroll',seatScroll,{passive:true});
+{const sec=$('clip'),st=$('cl-stage'),P=$('cl-p'),Lc=$('cl-l'),Rc=$('cl-r');const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;let sc=1;
+function lay(){const W=innerWidth,pw=Math.min(W*(fine?.46:.86),720);sc=pw/1000;const sw=2172*sc,sl=W/2-1073*sc;
+sec.style.setProperty('--sw',sw+'px');sec.style.setProperty('--sl',sl+'px');sec.style.setProperty('--sr',(W-sl-sw)+'px');sec.style.setProperty('--room',Math.round(990*sc-(724-405)*sc+64)+'px');tens()}
+if(fine){P.addEventListener('mouseenter',()=>{if(sec.classList.contains('open'))return;P.classList.remove('tw');void P.offsetWidth;P.classList.add('tw')});
+P.addEventListener('animationend',e=>{if(e.animationName==='cl-tw')P.classList.remove('tw');if(e.animationName==='cl-bk'){sec.classList.remove('back','open-room')}});
+const close=()=>{if(!sec.classList.contains('open'))return;sec.classList.remove('open');sec.classList.add('back');P.setAttribute('aria-pressed','false');P.setAttribute('aria-label','Unclip the Moss charm');if(reduce)sec.classList.remove('back','open-room')};
+P.addEventListener('click',()=>{if(sec.classList.contains('open')){close();return}P.classList.remove('tw');sec.classList.remove('back');sec.classList.add('open');P.setAttribute('aria-pressed','true');P.setAttribute('aria-label','Clip the Moss charm back on')});
+st.addEventListener('mouseleave',close)}
+else{P.tabIndex=-1;P.setAttribute('aria-hidden','true')}
+function tens(){if(fine)return;const r=st.getBoundingClientRect(),vh=innerHeight;const c=r.top+r.height/2;let p=(vh-c)/(vh/2);p=Math.min(1,Math.max(0,p));
+const d=(1-p)*70*sc*2.2,sl=parseFloat(sec.style.getPropertyValue('--sl'))||0,sr=parseFloat(sec.style.getPropertyValue('--sr'))||0;
+const aL=Math.atan2(d,sl+614*sc)*180/Math.PI,aR=Math.atan2(d,sr+(2172-1546)*sc)*180/Math.PI;
+Lc.style.rotate=aL.toFixed(2)+'deg';Rc.style.rotate=(-aR).toFixed(2)+'deg';P.style.translate=`0 ${d.toFixed(1)}px`}
+addEventListener('resize',lay);addEventListener('scroll',tens,{passive:true});lay()}
+addEventListener('resize',seatScroll);seatScroll();
 
 $('pal').innerHTML=COLORS.map(c=>`<div><i style="background:${c[1]}" title="${c[0]}, ${c[1]}"></i></div>`).join('');
 
@@ -277,7 +324,7 @@ await Promise.all([worker(),worker()]);busy=0}
 function status(){const o=SETS[key],el=$('spin-load');if(o.done<N){el.hidden=false;el.textContent=`Loading the 3D view, ${Math.round(o.done/N*100)}%`}else{el.hidden=true;draw()}}
 function set(k){if(k!==key){key=k;const o=get(k);const c=Math.floor((((Math.round(ang)%N)+N)%N)/25),ix=o.q.indexOf(c);if(ix>0){o.q.splice(ix,1);o.q.unshift(c)}imgs=o.imgs;masks=o.masks;cur=[-1,-1];status();pump()}draw()}
 return{draw,set}})();
-const TALLY='https://tally.so/r/YOUR-FORM-ID';
+const TALLY='https://tally.so/r/zEelZa';
 const form=$('form');
 form.addEventListener('change',e=>{
 const n=e.target.name;
@@ -294,7 +341,8 @@ if(!spots.length){$('spot-err').textContent='Add at least one spot to your list.
 if(bad){bad.focus();return}
 $('done-h').textContent=`Almost there, ${name}.`;
 $('done-p').textContent=`${summary()}. One short form left: where you live, how to reach you, and how long you’d wait for your Moss.`;
-const q=new URLSearchParams({tag_weather:$('t-wx').textContent,tag_coordinates:$('t-co').textContent,name:name,product:'Moss seat'+ADDS.filter(x=>st[x[0]]).map(x=>' + '+x[1]).join(''),colors:summary(),spots:spots.map(x=>`${x.name} (${x.lat.toFixed(4)}, ${x.lng.toFixed(4)})`).join('; ')});
+let ref='';try{ref=new URLSearchParams(location.search).get('ref')||''}catch(e){}
+const q=new URLSearchParams({ref:ref,tag_weather:$('t-wx').textContent,tag_coordinates:$('t-co').textContent,name:name,product:'Moss seat'+ADDS.filter(x=>st[x[0]]).map(x=>' + '+x[1]).join(''),colors:summary(),spots:spots.map(x=>`${x.name} (${x.lat.toFixed(4)}, ${x.lng.toFixed(4)})`).join('; ')});
 $('tally').href=TALLY+'?'+q.toString();
 form.hidden=true;$('done').hidden=false;$('done').focus();
 });

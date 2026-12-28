@@ -42,11 +42,11 @@ nav,nav.grid,nav.white{position:sticky;top:0;z-index:20;background-color:var(--g
 </div></nav>
 
 <style>html{background:#F3F3F3}#sv-load line[stroke="var(--soft)"]{display:none}
-#track{height:220vh}.stick{position:sticky;top:72px;min-height:calc(100vh - 72px);display:flex;align-items:center}
+#track{height:400vh}.stick{position:sticky;top:72px;min-height:calc(100vh - 72px);display:flex;align-items:center}
 .hero{width:100%;row-gap:24px;align-items:center}.hero .t{grid-column:1/6;display:flex;flex-direction:column;gap:24px;align-items:flex-start}
-.hero svg{grid-column:6/13;width:100%;height:auto}
+.hero canvas{grid-column:7/13;justify-self:center;width:100%;height:auto;max-height:calc(100vh - 120px);aspect-ratio:720/727;object-fit:contain}
 .states{display:flex;gap:8px}.states span{padding:8px 16px;font-weight:500;background:var(--white)}.states span.on{background:var(--ink);color:var(--gray)}
-@media(max-width:800px){#track{height:190vh}}
+@media(max-width:800px){#track{height:300vh}.hero canvas{grid-column:1/5;max-height:48vh;width:auto;max-width:100%}}
 </style>
 <header id="top" class="grid"><div id="track"><div class="stick"><div class="g hero">
 <div class="t">
@@ -54,7 +54,7 @@ nav,nav.grid,nav.white{position:sticky;top:0;z-index:20;background-color:var(--g
 <p class="l">A seat you carry like a backpack. Open it on the grass, stay as long as you want, and take everything home with you. Even the trash.</p>
 <a href="#order" class="btn">Build your Moss</a>
 </div>
-<svg id="sv-hero" viewBox="0 0 680 300" role="img" aria-label="Line drawing of Moss that opens from backpack, to chair, to bed as you scroll"></svg>
+<canvas id="cv-hero" width="720" height="727" role="img" aria-label="Photo sequence: a person carries Moss as a backpack, sets it down, unfolds it into a chair, sits back and finally lies flat on it. It plays as you scroll."></canvas>
 </div></div></div></header>
 
 <img src="img/board.jpg" alt="Moss brand board: three Moss seats in color blocks on wood chips, posters, bottle sleeves, pouches, caps and the Moss logo" style="display:block;width:100%;height:auto">
@@ -228,8 +228,11 @@ const menu=$('menu'),links=$('links');
 menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o);menu.textContent=o?'Close':'Menu'});
 links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='Menu'}});
 
-const track=$('track');let last=-1;
-function onScroll(){const r=track.getBoundingClientRect(),span=r.height-innerHeight+72;const p=Math.min(1,Math.max(0,(72-r.top)/span));const v=Math.round(p*400)/4;if(v===last)return;last=v;draw('sv-hero',v)}
+const track=$('track'),hc=$('cv-hero'),hx=hc.getContext('2d'),HN=100,HF=new Array(HN);let last=-1,want=0;
+function hdraw(i){let k=i;while(k>0&&!HF[k])k--;if(!HF[k]){let j=i;while(j<HN&&!HF[j])j++;k=j<HN?j:-1}if(k<0)return;hx.clearRect(0,0,720,727);hx.drawImage(HF[k],0,0,720,727)}
+function onScroll(){const r=track.getBoundingClientRect(),span=r.height-innerHeight+72;const p=Math.min(1,Math.max(0,(72-r.top)/span));const i=Math.round(p*(HN-1));want=i;if(i===last)return;last=i;hdraw(i)}
+{const ord=[];for(let k=0;k<HN;k+=10)ord.push(k);for(let k=0;k<HN;k++)if(k%10)ord.push(k);let n=0;
+const go=()=>{while(n<ord.length){const k=ord[n++];const im=new Image();im.decoding='async';im.onload=()=>{HF[k]=im;if(Math.abs(k-want)<=10||k===0)hdraw(want);go()};im.onerror=go;im.src=`hero/f${String(k+1).padStart(3,'0')}.webp`;return}};for(let w=0;w<4;w++)go()}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 
 const STEPS=[['Carry it','Snacks, laptop, the book you swear you’ll finish this time. It all rides on your back.',0],['Unfold it','Found your spot? Tip it down and open it up. Your bag is now your seat.',40],['Make it yours','Clasp the straps for a chair: sit up for emails, lean back for the podcast, rock a little for the vibes.',62],['Lie flat','Unclasp and open it all the way for a nap. Then trash in the pouch, Moss on your back, and go.',100]];

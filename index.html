@@ -118,7 +118,7 @@ nav,nav.grid,nav.white{position:sticky;top:0;z-index:20;background-color:var(--g
 
 <style>html{background:#F3F3F3}#sv-load line[stroke="var(--soft)"]{display:none}
 .prev{grid-column:1/8;position:sticky;top:96px;align-self:start;background:none;padding:0;display:flex;flex-direction:column;gap:24px}
-#sv-prev{width:100%;height:auto}#spinbox{position:relative;cursor:grab;touch-action:pan-y}#spinbox:active{cursor:grabbing}#cv,#spinbox .flat{display:block;width:100%;height:auto}#spin-load{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-weight:500}.prev .s,.recipe span{color:#555555}
+#sv-prev{width:100%;height:auto}#spinbox{position:relative}#spinbox:active{cursor:grabbing}#cv,#spinbox .flat{display:block;width:100%;height:auto}#spin-load{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-weight:500}.prev .s,.recipe span{color:#555555}
 .recipe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}.recipe p{display:flex;flex-direction:column}.recipe span{font-size:12px;line-height:1.2;color:var(--muted)}
 .mpanel{display:flex;flex-direction:column;gap:8px}.hits{display:flex;flex-direction:column}.hits button{text-align:start;background:none;border:0;padding:12px 16px;font:16px/1.2 Ratzif,Arial,sans-serif;color:var(--ink);cursor:pointer}.hits button:hover{background:var(--grid)}.hits span,.pending span,.mylist span{font-size:16px;line-height:1.2}
 #jmap{width:100%;height:auto;background:var(--white);cursor:crosshair;touch-action:manipulation}.two-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.two-in div{display:flex;flex-direction:column;gap:8px}
@@ -165,9 +165,9 @@ form,#done{grid-column:9/13}
 @media (prefers-reduced-motion:reduce){.cl-p.tw,#clip.open .cl-p,#clip.back .cl-p{animation:none}#clip.open .cl-p{rotate:-95deg}}
 </style>
 <section id="order" class="grid"><div class="g" style="row-gap:48px">
-<div style="grid-column:1/9;display:flex;flex-direction:column;gap:24px"><h2>Build your Moss.</h2><p class="l">Drag the chair to see every side. Pick your colors, then add the spots where you’ll use it.</p></div>
+<div style="grid-column:1/9;display:flex;flex-direction:column;gap:24px"><h2>Build your Moss.</h2><p class="l">Pick a color for each half, the straps and the pouches, then add the spots where you’ll use it.</p></div>
 <div class="prev">
-<div id="spinbox"><canvas id="cv" width="768" height="768" role="img" aria-label="3D view of your Moss. Drag or use the arrow keys to turn it." tabindex="0"></canvas><p id="spin-load" aria-live="polite">Loading the 3D view</p></div>
+<div id="spinbox"><canvas id="cv" width="1774" height="887" role="img" aria-label="Your Moss from the front and the back, in your colors"></canvas><p id="spin-load" aria-live="polite">Loading your Moss</p></div>
 
 </div>
 <form id="form" novalidate>
@@ -273,59 +273,26 @@ const setKey=()=>st.sleeve&&st.pouch?'both':st.sleeve?'bottle':st.pouch?'trash':
 const addonName=()=>st.sleeve&&st.pouch?'Pouch and bottle sleeve':st.sleeve?'Bottle sleeve':'Snack and trash pouch';
 $('prods').innerHTML=ADDS.map(p=>`<label class="opt"><input type="checkbox" name="${p[0]}" id="add-${p[0]}" ${DEF[p[0]]?'checked':''}>${p[1]}</label>`).join('');
 
-const list=()=>[['back','Fabric'],['straps','Straps and cords']].concat(st.sleeve||st.pouch?[['addon',addonName()]]:[]);
+const list=()=>[['back','Backrest'],['seat','Seat'],['straps','Straps and cords']].concat(st.sleeve||st.pouch?[['addon',addonName()]]:[]);
 function parts(){$('parts').innerHTML=list().map(d=>`<div class="part" role="group" aria-labelledby="lab-${d[0]}"><p id="lab-${d[0]}"><b>${d[1]}</b></p><div class="sws">${COLORS.map(c=>`<label class="sw" title="${c[0]}"><input type="radio" name="${d[0]}" id="${d[0]}-${c[0].replace(' ','')}" value="${c[1]}" aria-label="${d[1]}: ${c[0]}" ${st[d[0]]===c[1]?'checked':''}><i style="background:${c[1]}${c[1]==='#F2E9DE'?';box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)':''}"></i><span>${c[0]}</span></label>`).join('')}</div></div>`).join('')}
-function summary(){const a=ADDS.filter(x=>st[x[0]]).map(x=>x[1].toLowerCase());return `Moss seat: ${cname(st.back)} fabric, ${cname(st.straps)} straps`+(st.sleeve||st.pouch?`, ${cname(st.addon)} ${addonName().toLowerCase()}`:'')+(a.length?`. Add-ons: ${a.join(', ')}`:'. No add-ons')}
+function summary(){const a=ADDS.filter(x=>st[x[0]]).map(x=>x[1].toLowerCase());return `Moss seat: ${cname(st.back)} backrest, ${cname(st.seat)} seat, ${cname(st.straps)} straps`+(st.sleeve||st.pouch?`, ${cname(st.addon)} ${addonName().toLowerCase()}`:'')+(a.length?`. Add-ons: ${a.join(', ')}`:'. No add-ons')}
 function preview(){spin.set(setKey());$('cv').setAttribute('aria-label','3D view of your Moss, drag or use the arrow keys to turn it. '+summary())}
 const spin=(()=>{
-const N=100,cv=$('cv'),box=$('spinbox'),SETS={};let key=null,imgs=[],masks=[];let ready=0,ang=0,vel=0,raf=0,gl=null,prog,tex=[],cur=[-1,-1];
-const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
-const pad=n=>String(n).padStart(3,'0');
-function img(src){return new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src})}
-async function load(src){try{const res=await fetch(src);if(!res.ok)throw 0;return await createImageBitmap(await res.blob(),{premultiplyAlpha:'none'})}catch(e){return img(src)}}
-let flat=null;function toFlat(){if(flat)return;flat=document.createElement('canvas');flat.width=cv.width;flat.height=cv.height;flat.className='flat';cv.after(flat);cv.hidden=true;gl=null}
-function setup(){
-gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true});if(!gl)return false;
-const vs=`attribute vec2 p;varying vec2 uv;void main(){uv=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}`;
-const fs=`precision mediump float;varying vec2 uv;uniform sampler2D A,B,MA,MB;uniform float t;uniform vec3 C1,C3,C4;
-vec4 rc(sampler2D I,sampler2D M){vec4 q=texture2D(I,uv);float k=floor(texture2D(M,uv).r*255./60.+.5);vec3 c=q.rgb;float L=dot(c,vec3(.299,.587,.114));
-if(k==1.)c=min(C1*L/.739,1.);else if(k==3.)c=min(C3*L/.573,1.);else if(k==4.)c=min(C4*L/.376,1.);return vec4(c*q.a,q.a);}
-void main(){gl_FragColor=mix(rc(A,MA),rc(B,MB),t);}`;
-const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o};
-prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);
-if(!gl.getProgramParameter(prog,gl.LINK_STATUS))return false;gl.useProgram(prog);
-const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
-const loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-['A','B','MA','MB'].forEach((n,i)=>{const tx=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tx);const f=i<2?gl.LINEAR:gl.NEAREST;
-gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,f);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,f);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-gl.uniform1i(gl.getUniformLocation(prog,n),i);tex.push(tx)});
-gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);return true}
-function up(slot,i){if(cur[slot]===i||!imgs[i])return;gl.activeTexture(gl.TEXTURE0+slot);gl.bindTexture(gl.TEXTURE_2D,tex[slot]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,imgs[i]);
-gl.activeTexture(gl.TEXTURE2+slot);gl.bindTexture(gl.TEXTURE_2D,tex[2+slot]);gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,gl.LUMINANCE,gl.UNSIGNED_BYTE,masks[i]);cur[slot]=i}
-function draw(){if(!imgs.length)return;if(flat){const a=((Math.round(ang)%N)+N)%N;if(imgs[a]){const c=flat.getContext('2d');c.clearRect(0,0,flat.width,flat.height);c.drawImage(imgs[a],0,0,flat.width,flat.height)}return}if(!gl)return;try{const a=((Math.round(ang)%N)+N)%N,i0=a,i1=a;const t=0;
-if(!masks[i0])return;up(0,i0);if(t>0)up(1,i1);
-gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
-gl.uniform1f(gl.getUniformLocation(prog,'t'),t>0?t:0);[['C1',st.back],['C3',st.straps],['C4',st.addon]].forEach(([n,h])=>gl.uniform3fv(gl.getUniformLocation(prog,n),rgb(h)));
-gl.drawArrays(gl.TRIANGLE_STRIP,0,4);if(gl.getError()!==gl.NO_ERROR)throw 0}catch(e){toFlat();draw()}}
-function tick(){ang+=vel;vel*=.94;draw();if(Math.abs(vel)>.02)raf=requestAnimationFrame(tick);else{raf=0;vel=0;ang=Math.round(ang);draw()}}
-let drag=null;
-box.addEventListener('pointerdown',e=>{drag={x:e.clientX,a:ang,t:performance.now(),lx:e.clientX};vel=0;cancelAnimationFrame(raf);raf=0;box.setPointerCapture(e.pointerId)});
-box.addEventListener('pointermove',e=>{if(!drag)return;const per=N/(box.clientWidth*1.5);const now=performance.now();const dv=(drag.lx-e.clientX)*per;vel=dv/Math.max(1,(now-drag.t)/16.7);drag.t=now;drag.lx=e.clientX;ang=drag.a+(drag.x-e.clientX)*per;draw()});
-const end=()=>{if(!drag)return;drag=null;if(!reduce&&Math.abs(vel)>.05&&!raf)raf=requestAnimationFrame(tick);else{ang=Math.round(ang);draw()}};
-box.addEventListener('pointerup',end);box.addEventListener('pointercancel',end);
-cv.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();ang+=e.key==='ArrowRight'?2:-2;draw()}});
-if(!setup())toFlat();
-function get(k){if(SETS[k])return SETS[k];const o={imgs:new Array(N),masks:new Array(N),done:0,q:[0,1,2,3]};SETS[k]=o;return o}
-let busy=0;
-async function sheet(k,o,j){const[F,M]=await Promise.all([load(`spin/${k}/F${j}.webp`),load(`spin/${k}/M${j}.png`)]);if(!F||!M)return;
-for(let x=0;x<25;x++){const sx=(x%5)*768,sy=Math.floor(x/5)*768,i=j*25+x;try{const[a,b]=await Promise.all([createImageBitmap(F,sx,sy,768,768,{premultiplyAlpha:'none'}),createImageBitmap(M,sx,sy,768,768)]);o.imgs[i]=a;o.masks[i]=b}catch(e){}o.done++}
-if(k===key){draw();status()}}
-async function pump(){if(busy)return;busy=1;
-const next=()=>{const c=SETS[key];if(c&&c.q.length)return[key,c];for(const k of ['both','none','bottle','trash']){const o=get(k);if(o.q.length)return[k,o]}return null};
-async function worker(){let n;while(n=next()){const[k,o]=n,j=o.q.shift();await sheet(k,o,j)}}
-await Promise.all([worker(),worker()]);busy=0}
-function status(){const o=SETS[key],el=$('spin-load');if(o.done<N){el.hidden=false;el.textContent=`Loading the 3D view, ${Math.round(o.done/N*100)}%`}else{el.hidden=true;draw()}}
-function set(k){if(k!==key){key=k;const o=get(k);const c=Math.floor((((Math.round(ang)%N)+N)%N)/25),ix=o.q.indexOf(c);if(ix>0){o.q.splice(ix,1);o.q.unshift(c)}imgs=o.imgs;masks=o.masks;cur=[-1,-1];status();pump()}draw()}
+const cv=$('cv'),cx=cv.getContext('2d',{willReadFrequently:true}),W=1774,H=887,SETS={};let key=null;
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function load(src){return new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src})}
+function grab(im){const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(im,0,0,W,H);return x.getImageData(0,0,W,H).data}
+async function get(k){if(SETS[k])return SETS[k];const p=(async()=>{const[a,b]=await Promise.all([load(`photo/${k}.webp`),load(`photo/${k}-m.png`)]);if(!a||!b)return null;
+const P=grab(a),M=grab(b),lab=new Uint8Array(W*H),Lv=new Float32Array(W*H),sum=[0,0,0,0,0],cnt=[0,0,0,0,0];
+for(let i=0,j=0;i<P.length;i+=4,j++){const l=Math.round(M[i]/60);lab[j]=l;const L=.299*P[i]+.587*P[i+1]+.114*P[i+2];Lv[j]=L;if(l){sum[l]+=L;cnt[l]++}}
+return{P,lab,Lv,ref:sum.map((v,i)=>cnt[i]?v/cnt[i]:1)}})();SETS[k]=p;return p}
+let busy=false,again=false;
+async function draw(){if(!key)return;if(busy){again=true;return}busy=true;const d=await get(key);
+if(d){const out=cx.createImageData(W,H),o=out.data,{P,lab,Lv,ref}=d;const C=[null,hex(st.back),hex(st.seat),hex(st.straps),hex(st.addon)];
+for(let i=0,j=0;i<o.length;i+=4,j++){const l=lab[j];if(!l){o[i]=P[i];o[i+1]=P[i+1];o[i+2]=P[i+2];o[i+3]=P[i+3];continue}else{const f=Lv[j]/ref[l],c=C[l];o[i]=Math.min(255,c[0]*f);o[i+1]=Math.min(255,c[1]*f);o[i+2]=Math.min(255,c[2]*f)}o[i+3]=255}
+cx.putImageData(out,0,0);$('spin-load').hidden=true}
+busy=false;if(again){again=false;draw()}}
+function set(k){if(k!==key){key=k;get(k)}draw();['both','none','bottle','trash'].forEach(x=>setTimeout(()=>get(x),1500))}
 return{draw,set}})();
 const TALLY='https://tally.so/r/zEelZa';
 const form=$('form');
